@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Fake News Detection System</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="left-panel card">
+        <h1>Check News</h1>
+
+        <form method="POST">
+            <textarea name="news_text" placeholder="Paste news text...">{{ news_text }}</textarea>
+            <button type="submit">Check News</button>
+        </form>
+
+        {% if error %}
+        <div class="error-box">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if result %}
+        <div class="result-box">
+            <h2>Result</h2>
+
+            <p><strong>Final:</strong>
+                {% if result.final_prediction == "True" %}
+                    ✅ REAL
+                {% else %}
+                    ❌ FAKE
+                {% endif %}
+            </p>
+
+            <p>Confidence: {{ result.final_confidence }}%</p>
+
+            <hr>
+
+            <p>Baseline: {{ result.baseline_prediction }} ({{ result.baseline_confidence }}%)</p>
+            <p>CNN: {{ result.cnn_prediction }} ({{ result.cnn_confidence }}%)</p>
+            <p>LSTM: {{ result.lstm_prediction }} ({{ result.lstm_confidence }}%)</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="right-panel">
+        <div class="card">
+            <h3>Status</h3>
+            <p>System Ready</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

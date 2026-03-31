@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Fake News Detection System</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="left-panel card">
+        <h1>Dashboard</h1>
+        <p>This dashboard shows the model comparison graph and explains why predictions may differ.</p>
+
+        <img src="{{ url_for('static', filename='model_chart.png') }}" alt="Model Chart" width="500">
+
+        <div class="result-box">
+            <h2>Why Models Disagree</h2>
+            <p>Baseline/NLP, CNN, and LSTM use different methods to classify text.</p>
+            <p>Because of this, one model may predict True while another predicts False.</p>
+            <p>This does not always mean the system is broken. It means the models learned different patterns from the training data.</p>
+        </div>
+    </div>
+
+    
+
+</div>
+
+</body>
+</html>
