@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fake News Detection</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -9,14 +11,13 @@
 <nav class="navbar">
     <div class="logo">Fake News Detection System</div>
     <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/dashboard">Dashboard</a>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
     </div>
 </nav>
 
 <div class="container">
-
-    <div class="left-panel card">
+    <div class="card main-card">
         <h1>Check News</h1>
 
         <form method="POST">
@@ -26,6 +27,7 @@
 
         {% if error %}
         <div class="error-box">
+            <h3>Input Error</h3>
             <p>{{ error }}</p>
         </div>
         {% endif %}
@@ -34,32 +36,27 @@
         <div class="result-box">
             <h2>Result</h2>
 
-            <p><strong>Final:</strong>
-                {% if result.final_prediction == "True" %}
-                    ✅ REAL
+            <p>
+                <strong>Final Prediction:</strong>
+                {% if result.final_prediction == "Real" %}
+                    ✅ REAL NEWS
                 {% else %}
-                    ❌ FAKE
+                    ❌ FAKE NEWS
                 {% endif %}
             </p>
 
-            <p>Confidence: {{ result.final_confidence }}%</p>
+            <p><strong>Confidence:</strong> {{ result.final_confidence }}%</p>
 
             <hr>
 
-            <p>Baseline: {{ result.baseline_prediction }} ({{ result.baseline_confidence }}%)</p>
-            <p>CNN: {{ result.cnn_prediction }} ({{ result.cnn_confidence }}%)</p>
-            <p>LSTM: {{ result.lstm_prediction }} ({{ result.lstm_confidence }}%)</p>
+            <p><strong>Baseline:</strong> {{ result.baseline_prediction }} ({{ result.baseline_confidence }}%)</p>
+            <p><strong>CNN:</strong> {{ result.cnn_prediction }} ({{ result.cnn_confidence }}%)</p>
+            <p><strong>LSTM:</strong> {{ result.lstm_prediction }} ({{ result.lstm_confidence }}%)</p>
+
+           
         </div>
         {% endif %}
     </div>
-
-    <div class="right-panel">
-        <div class="card">
-            <h3>Status</h3>
-            <p>System Ready</p>
-        </div>
-    </div>
-
 </div>
 
 </body>
